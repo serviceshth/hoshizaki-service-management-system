@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hoshizaki-service-pwa-v1197-deep-scan-verified';
+const CACHE_NAME = 'hoshizaki-service-pwa-v1198-unified-sn360';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,13 +6,13 @@ const CORE_ASSETS = [
   './hzk_enterprise_modules.js',
   './hzk_sales_crm_quotation_addon.js',
   './hzk_v1195_sales_mkt_omni_suite.js',
-  './hzk_v1197_smart_bi_voice_studio.js',
+  './hzk_v1196_smart_bi_voice_studio.js',
+  './hzk_v1198_unified_sn360_ui_customizer.js',
   './sales_crm_master_db_y2026.json',
   './live_stock_snapshot_y2026.json',
   './parts_catalog.json',
   './serial_db.json',
-  './quotation_archive.json',
-  './penguin-tech-bg.png'
+  './quotation_archive.json'
 ];
 
 self.addEventListener('install', (event) => {
