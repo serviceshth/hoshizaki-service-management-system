@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hoshizaki-service-pwa-v1198-unified-sn360';
+const CACHE_NAME = 'hoshizaki-service-pwa-v1201-dualbot-routing';
 const CORE_ASSETS = [
   './',
   './index.html',

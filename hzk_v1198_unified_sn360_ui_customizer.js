@@ -509,6 +509,174 @@
     if (typeof showToast === 'function') showToast('🔄 ซิงก์หน้าจอกลับสู่ค่ามาตรฐานของแผนกแล้ว');
   };
 
+
+  // =========================================================================
+  // PART 4: HTH ASSISTANT DEMO SANDBOX CONTROL & 1-CLICK PROMOTE TO PRODUCTION
+  // =========================================================================
+  window.openDemoBotSandboxControlModal = async function () {
+    let modal = document.getElementById('hzkDemoBotControlModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'hzkDemoBotControlModal';
+      modal.className = 'fixed inset-0 z-[9999] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3';
+      modal.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 max-h-[92vh] flex flex-col">
+          <div class="bg-[#002B49] text-white px-5 py-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-amber-300 font-extrabold tracking-wide">🤖 DUAL LINE OA &amp; SANDBOX CONTROL (v1201)</div>
+              <h3 class="text-base font-black">ควบคุมระบบทดสอบ HTH Assistant Demo &amp; นำขึ้นใช้งานจริง</h3>
+            </div>
+            <button type="button" onclick="document.getElementById('hzkDemoBotControlModal').classList.add('hidden')" class="bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-lg text-xs font-bold">✕ ปิด</button>
+          </div>
+          <div class="p-4 overflow-y-auto space-y-4 text-xs text-slate-800">
+            <!-- Status & Master Switch -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-black text-slate-900 text-sm" id="demoBotStatusTitle">⏳ กำลังตรวจสอบสถานะ HTH Assistant Demo...</div>
+                <div class="text-[11px] text-slate-500 mt-0.5" id="demoBotLastPromotedText">อัปเดตขึ้นระบบจริงล่าสุด: -</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleDemoBotSandboxState_(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2 rounded-xl shadow-xs">
+                  🧪 เปิดโหมดทดสอบ (DEMO ON)
+                </button>
+                <button type="button" onclick="toggleDemoBotSandboxState_(false)" class="bg-rose-600 hover:bg-rose-700 text-white font-black px-3.5 py-2 rounded-xl shadow-xs">
+                  🛑 ปิดทดสอบ (DEMO OFF)
+                </button>
+              </div>
+            </div>
+
+            <!-- Department LINE Group Routing Overview -->
+            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-3.5 space-y-2">
+              <div class="font-black text-[#002B49] text-xs">📡 เส้นทางการส่งแจ้งเตือนเข้ากลุ่ม LINE แยกตามแผนก (Active Routing v1201):</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-white p-2.5 rounded-lg border border-sky-200">
+                  <div class="font-bold text-sky-900">🛠️ ฝ่ายบริการ / อะไหล่ / ล้าง PM</div>
+                  <div class="text-slate-600 mt-0.5">กลุ่ม: <b>HTH Bot Service Team</b></div>
+                  <div class="font-mono text-[10px] text-slate-500">Group ID: C0a03d14ed8b4b41549e927402b875fd5</div>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-amber-200">
+                  <div class="font-bold text-amber-900">❄️ ฝ่ายขายและการตลาด (เครื่องใหม่/โปรโมชัน)</div>
+                  <div class="text-slate-600 mt-0.5">กลุ่ม: <b>HTH Bot Sale &amp; Marketing Team</b></div>
+                  <div class="font-mono text-[10px] text-slate-500">Group ID: C231553a5ddef981e6b8194bb12a033c9</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Staging Rules Editor -->
+            <div class="border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+              <div class="font-black text-[#002B49]">📝 ปรับแต่งข้อความต้อนรับ / กติกาบอทในโหมดทดสอบ (Staging Rules):</div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ข้อความแจ้งเตือนเวลาทำการ (Business Hours Note):</label>
+                <input id="demoStagingHoursInput" type="text" value="จันทร์ - ศุกร์ 08:30 - 17:30 น. (นอกเวลาทำการฝากข้อความ/รูปป้ายเครื่องได้ 24 ชม.)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">หมายเหตุพิเศษสำหรับทีมแอดมิน / ช่าง (Staging Custom Prompt):</label>
+                <textarea id="demoStagingNotesInput" rows="2" placeholder="เช่น เน้นขอรูปป้ายเนมเพลท S/N ชัดๆ และตรวจสอบไส้กรองน้ำ 4HC-H..." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="saveDemoBotStagingRules_()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-3.5 py-2 rounded-xl">
+                  💾 บันทึกลงโหมดทดสอบ (Save Staging)
+                </button>
+                <button type="button" onclick="promoteDemoBotToProductionNow_()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:opacity-95 text-slate-950 font-black px-4 py-2 rounded-xl shadow-sm">
+                  🚀 นำข้อมูลจาก Demo ขึ้นใช้งานจริงทันที (PROMOTE DEMO)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+    modal.classList.remove('hidden');
+    await refreshDemoBotSandboxStatus_();
+  };
+
+  window.refreshDemoBotSandboxStatus_ = async function () {
+    const titleEl = document.getElementById('demoBotStatusTitle');
+    const promoEl = document.getElementById('demoBotLastPromotedText');
+    const gasUrl = (typeof getGasWebAppUrl === 'function') ? getGasWebAppUrl() : (localStorage.getItem('hoshizaki_gas_url') || '');
+    if (!gasUrl) {
+      if (titleEl) titleEl.textContent = '⚠️ กรุณาตั้งค่า Google Apps Script Web App URL ก่อนเชื่อมต่อ';
+      return;
+    }
+    try {
+      const res = await fetch(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'GET_DEMO_BOT_STATUS' })
+      });
+      const data = await res.json();
+      if (data && data.status === 'OK') {
+        if (titleEl) {
+          titleEl.innerHTML = data.demoEnabled
+            ? '<span class="text-emerald-700">🟢 สถานะ HTH Assistant Demo: เปิดใช้งานทดสอบอยู่ (DEMO ON)</span>'
+            : '<span class="text-rose-700">🔴 สถานะ HTH Assistant Demo: ปิดชั่วคราว (DEMO OFF — ระบบจริงทำงาน 100%)</span>';
+        }
+        if (promoEl) promoEl.textContent = 'นำขึ้นระบบจริง (Production) ล่าสุด: ' + (data.lastPromotedAt || '-');
+        if (data.stagingRules) {
+          if (data.stagingRules.hoursNote && document.getElementById('demoStagingHoursInput')) {
+            document.getElementById('demoStagingHoursInput').value = data.stagingRules.hoursNote;
+          }
+          if (data.stagingRules.customNotes && document.getElementById('demoStagingNotesInput')) {
+            document.getElementById('demoStagingNotesInput').value = data.stagingRules.customNotes;
+          }
+        }
+      }
+    } catch (err) {
+      if (titleEl) titleEl.textContent = '⚠️ ไม่สามารถดึงสถานะ Demo Bot ได้ (' + err.message + ')';
+    }
+  };
+
+  window.toggleDemoBotSandboxState_ = async function (enableFlag) {
+    const gasUrl = (typeof getGasWebAppUrl === 'function') ? getGasWebAppUrl() : (localStorage.getItem('hoshizaki_gas_url') || '');
+    if (!gasUrl) return;
+    try {
+      const res = await fetch(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'SET_DEMO_BOT_ENABLED', enabled: enableFlag })
+      });
+      const data = await res.json();
+      if (typeof showToast === 'function') showToast(data.message || 'อัปเดตสถานะ Demo Bot เรียบร้อย');
+      await refreshDemoBotSandboxStatus_();
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('❌ เกิดข้อผิดพลาด: ' + e.message);
+    }
+  };
+
+  window.saveDemoBotStagingRules_ = async function () {
+    const gasUrl = (typeof getGasWebAppUrl === 'function') ? getGasWebAppUrl() : (localStorage.getItem('hoshizaki_gas_url') || '');
+    if (!gasUrl) return;
+    const rules = {
+      hoursNote: document.getElementById('demoStagingHoursInput')?.value || '',
+      customNotes: document.getElementById('demoStagingNotesInput')?.value || '',
+      serviceGroupId: 'C0a03d14ed8b4b41549e927402b875fd5',
+      salesMktGroupId: 'C231553a5ddef981e6b8194bb12a033c9'
+    };
+    const res = await fetch(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'SAVE_DEMO_BOT_STAGING_RULES', rules })
+    });
+    const data = await res.json();
+    if (typeof showToast === 'function') showToast('💾 ' + (data.message || 'บันทึก Staging เรียบร้อย'));
+  };
+
+  window.promoteDemoBotToProductionNow_ = async function () {
+    if (!confirm('ยืนยันนำการตั้งค่าและข้อมูลทดสอบจาก HTH Assistant Demo ขึ้นใช้งานจริงบน Hoshizaki_Th และ ServiceBot ทันทีหรือไม่?')) return;
+    const gasUrl = (typeof getGasWebAppUrl === 'function') ? getGasWebAppUrl() : (localStorage.getItem('hoshizaki_gas_url') || '');
+    if (!gasUrl) return;
+    await saveDemoBotStagingRules_();
+    const res = await fetch(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'PROMOTE_DEMO_BOT_TO_PROD' })
+    });
+    const data = await res.json();
+    if (typeof showToast === 'function') showToast(data.message || '🚀 Promote ขึ้นระบบจริงสำเร็จ');
+    await refreshDemoBotSandboxStatus_();
+  };
+
   function mountUnifiedBar_() {
     const workspaceBar = document.getElementById('myDailyRoleWorkspaceBar');
     if (!workspaceBar || document.getElementById('hzkV1198UnifiedBar')) return;
@@ -527,6 +695,9 @@
         </button>
       </div>
       <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" onclick="openDemoBotSandboxControlModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1 rounded-lg shadow-xs">
+          <i class="fa-solid fa-robot mr-1"></i>ควบคุม Demo Bot &amp; Promote
+        </button>
         <button type="button" onclick="openUnifiedSerial360HubModal()" class="bg-gradient-to-r from-sky-500 to-emerald-500 hover:opacity-95 text-slate-950 font-black px-3 py-1 rounded-lg shadow-xs">
           <i class="fa-solid fa-barcode mr-1"></i>S/N 360° ทุกแผนก (ขาย · ซ่อม · อะไหล่ · QT)
         </button>
