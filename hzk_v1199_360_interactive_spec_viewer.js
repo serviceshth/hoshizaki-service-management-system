@@ -195,7 +195,7 @@
                 • <strong>กำลังผลิต/ช่วงเย็น:</strong> ${spec.capacity}<br/>
                 • <strong>ความจุถัง/ตู้:</strong> ${spec.storage}<br/>
                 • <strong>สารทำความเย็น:</strong> ${spec.refrigerant}<br/>
-                • <strong>น้ำหนักเครื่อง:</strong> ${spec.weight}
+                • <strong>น้ำหนักเครื่อง:</strong> ${spec.weight}<br/>• <strong>ข้อมูลราคา:</strong> <span style="color:#FDE047;">ติดต่อพนักงานฝ่ายขายโดยตรงเท่านั้น</span>
               </div>
             </div>
           </div>
