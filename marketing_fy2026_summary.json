@@ -1,0 +1,1352 @@
+{
+  "sourceFile": "11_NOV2026.xlsx",
+  "period": "Jan - Nov 2026",
+  "totalRows": 5891,
+  "uniqueCustomers": 168,
+  "uniqueProducts": 872,
+  "totalSalesThb": 275341778.15,
+  "totalCostThb": -171854975.18,
+  "totalProfitThb": 100868663.67,
+  "monthly": [
+    {
+      "Month": "Jan",
+      "sales": 22753045.0,
+      "cost": -14159735.28,
+      "profit": 8432709.72,
+      "qty": 953.0,
+      "rows": 469
+    },
+    {
+      "Month": "Feb",
+      "sales": 21237009.9,
+      "cost": -13336228.47,
+      "profit": 7678656.43,
+      "qty": 1191.0,
+      "rows": 524
+    },
+    {
+      "Month": "Mar",
+      "sales": 26450264.92,
+      "cost": -17101092.28582,
+      "profit": 8991798.71418,
+      "qty": 1881.0,
+      "rows": 597
+    },
+    {
+      "Month": "Apr",
+      "sales": 24063389.88,
+      "cost": -15386421.02,
+      "profit": 8462128.48,
+      "qty": 1574.0,
+      "rows": 466
+    },
+    {
+      "Month": "May",
+      "sales": 24286967.8,
+      "cost": -15309989.65066,
+      "profit": 8766328.14934,
+      "qty": 936.0,
+      "rows": 433
+    },
+    {
+      "Month": "Jun",
+      "sales": 24874063.0,
+      "cost": -15065543.67,
+      "profit": 9538894.33,
+      "qty": 2167.0,
+      "rows": 526
+    },
+    {
+      "Month": "Jul",
+      "sales": 25178373.75,
+      "cost": -15750657.40131,
+      "profit": 9216166.34869,
+      "qty": 1232.0,
+      "rows": 562
+    },
+    {
+      "Month": "Aug",
+      "sales": 24010996.458,
+      "cost": -14292418.31507,
+      "profit": 9369328.14293,
+      "qty": 1061.0,
+      "rows": 669
+    },
+    {
+      "Month": "Sep",
+      "sales": 23968359.29,
+      "cost": -14566852.05334,
+      "profit": 9164082.23666,
+      "qty": 1592.0,
+      "rows": 538
+    },
+    {
+      "Month": "Oct",
+      "sales": 31687175.9,
+      "cost": -19991338.34,
+      "profit": 11503337.56,
+      "qty": 2173.0,
+      "rows": 554
+    },
+    {
+      "Month": "Nov",
+      "sales": 26832132.25,
+      "cost": -16894698.69,
+      "profit": 9745233.56,
+      "qty": 1467.0,
+      "rows": 553
+    }
+  ],
+  "categories": [
+    {
+      "category": "ICE _MC",
+      "rows": 929,
+      "qty": 1656.0,
+      "sales": 119078642.67,
+      "cost": -73325318.30072,
+      "profit": 45753324.36928
+    },
+    {
+      "category": "REFRIGERAT",
+      "rows": 1468,
+      "qty": 2190.0,
+      "sales": 76816866.158,
+      "cost": -49972182.05733,
+      "profit": 26844684.10067
+    },
+    {
+      "category": "BEER_DIS",
+      "rows": 33,
+      "qty": 1311.0,
+      "sales": 34688260.0,
+      "cost": -23789770.876879998,
+      "profit": 10898489.12312
+    },
+    {
+      "category": "PARTS",
+      "rows": 1836,
+      "qty": 9621.0,
+      "sales": 14677704.33,
+      "cost": -8572356.67334,
+      "profit": 6105347.65666
+    },
+    {
+      "category": "ICE_RELATE",
+      "rows": 272,
+      "qty": 622.0,
+      "sales": 13662061.0,
+      "cost": -8059584.23793,
+      "profit": 5602476.76207
+    },
+    {
+      "category": "LIQUID_DIS",
+      "rows": 25,
+      "qty": 74.0,
+      "sales": 4244893.0,
+      "cost": -2407796.88,
+      "profit": 1837096.12
+    },
+    {
+      "category": "SUSHI_CASE",
+      "rows": 24,
+      "qty": 50.0,
+      "sales": 3314512.0,
+      "cost": -1793426.95,
+      "profit": 1521085.05
+    },
+    {
+      "category": "DISHWASHER",
+      "rows": 23,
+      "qty": 32.0,
+      "sales": 3037191.54,
+      "cost": -1698020.26,
+      "profit": 1339171.28
+    },
+    {
+      "category": "SERVICE",
+      "rows": 798,
+      "qty": 0.0,
+      "sales": 2618139.3,
+      "cost": 0.0,
+      "profit": 0.0
+    },
+    {
+      "category": "NON_HOSHI",
+      "rows": 41,
+      "qty": 57.0,
+      "sales": 1702843.1500000001,
+      "cost": -1371759.5,
+      "profit": 331083.65
+    },
+    {
+      "category": "SUPPLIES",
+      "rows": 167,
+      "qty": 612.0,
+      "sales": 1309165.0,
+      "cost": -746640.0,
+      "profit": 562525.0
+    },
+    {
+      "category": "OTHERS",
+      "rows": 2,
+      "qty": 2.0,
+      "sales": 191500.0,
+      "cost": -118119.44,
+      "profit": 73380.56
+    },
+    {
+      "category": "ADVANCE RECEIPT",
+      "rows": 93,
+      "qty": 0.0,
+      "sales": 0.0,
+      "cost": 0.0,
+      "profit": 0.0
+    },
+    {
+      "category": "DEPOSIT",
+      "rows": 167,
+      "qty": 0.0,
+      "sales": 0.0,
+      "cost": 0.0,
+      "profit": 0.0
+    },
+    {
+      "category": "MISC. INCOME",
+      "rows": 13,
+      "qty": 0.0,
+      "sales": 0.0,
+      "cost": 0.0,
+      "profit": 0.0
+    }
+  ],
+  "customerTypes": [
+    {
+      "customerType": "DEALER",
+      "customers": 58,
+      "rows": 4851,
+      "sales": 228883702.73,
+      "profit": 85781056.82068
+    },
+    {
+      "customerType": "DIRECT-SERVICE",
+      "customers": 68,
+      "rows": 655,
+      "sales": 39822644.92,
+      "profit": 12700908.11312
+    },
+    {
+      "customerType": "DIRECT-SALES",
+      "customers": 35,
+      "rows": 365,
+      "sales": 5966279.25,
+      "profit": 2263884.91
+    },
+    {
+      "customerType": "OTHER",
+      "customers": 6,
+      "rows": 14,
+      "sales": 592551.248,
+      "profit": 87976.54800000001
+    },
+    {
+      "customerType": "PROJECT",
+      "customers": 1,
+      "rows": 6,
+      "sales": 76600.0,
+      "profit": 34837.28
+    }
+  ],
+  "topAccounts": [
+    {
+      "custNo": "AR00000004",
+      "custName": "SUPERIOR FOOD SERVICE CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 878,
+      "qty": 2704.0,
+      "sales": 60280879.0,
+      "cost": -41582223.09733,
+      "profit": 18694155.90267
+    },
+    {
+      "custNo": "AR00000027",
+      "custName": "NT ICEPRO CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 524,
+      "qty": 1656.0,
+      "sales": 39389009.0,
+      "cost": -24642325.30949,
+      "profit": 14746683.69051
+    },
+    {
+      "custNo": "AR00000219",
+      "custName": "ENTECH ELECTRONICS CO.,LTD",
+      "customerType": "DEALER",
+      "rows": 677,
+      "qty": 1043.0,
+      "sales": 33200126.5,
+      "cost": -20504864.33,
+      "profit": 12695262.17
+    },
+    {
+      "custNo": "AR00000645",
+      "custName": "THAINICHI INTERTRADE CO.,LTD.",
+      "customerType": "DIRECT-SERVICE",
+      "rows": 57,
+      "qty": 5901.0,
+      "sales": 31169148.92,
+      "cost": -22245553.17688,
+      "profit": 8860746.82312
+    },
+    {
+      "custNo": "AR00000200",
+      "custName": "THAI STEWARD SERVICES CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 139,
+      "qty": 327.0,
+      "sales": 11930338.0,
+      "cost": -6609041.2,
+      "profit": 5320096.8
+    },
+    {
+      "custNo": "AR00000028",
+      "custName": "MARUZEN (THAILAND) CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 652,
+      "qty": 616.0,
+      "sales": 10485095.0,
+      "cost": -5467547.3,
+      "profit": 4323522.7
+    },
+    {
+      "custNo": "AR00000334",
+      "custName": "FFT FOOD SERVICE EQUIPMENT CO.,LTD.",
+      "customerType": "DEALER",
+      "rows": 231,
+      "qty": 408.0,
+      "sales": 7971166.6,
+      "cost": -4859899.26,
+      "profit": 3074367.34
+    },
+    {
+      "custNo": "AR00000016",
+      "custName": "CK PRODUCTS PLUS CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 76,
+      "qty": 189.0,
+      "sales": 6966041.0,
+      "cost": -4438646.4825,
+      "profit": 2527394.5175
+    },
+    {
+      "custNo": "AR00000427",
+      "custName": "KITCHEN ONE CO.,LTD.",
+      "customerType": "DEALER",
+      "rows": 130,
+      "qty": 327.0,
+      "sales": 6412566.0,
+      "cost": -4092417.2399999998,
+      "profit": 2313998.76
+    },
+    {
+      "custNo": "AR00000012",
+      "custName": "SOMERVILLE (SIAM) LIMITED",
+      "customerType": "DEALER",
+      "rows": 151,
+      "qty": 163.0,
+      "sales": 5386038.0,
+      "cost": -3199370.44,
+      "profit": 2184867.56
+    },
+    {
+      "custNo": "AR00000015",
+      "custName": "PRIME EQUIP CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 38,
+      "qty": 340.0,
+      "sales": 4893290.0,
+      "cost": -2684699.32,
+      "profit": 2208590.68
+    },
+    {
+      "custNo": "AR00000041",
+      "custName": "GENERAL SUPPLY FOOD CENTER CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 75,
+      "qty": 174.0,
+      "sales": 4619740.0,
+      "cost": -2678998.7399999998,
+      "profit": 1940741.26
+    },
+    {
+      "custNo": "AR00000007",
+      "custName": "A.J KITCHEN & SERVICES CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 82,
+      "qty": 107.0,
+      "sales": 4371332.0,
+      "cost": -2585552.57,
+      "profit": 1785779.43
+    },
+    {
+      "custNo": "AR00000005",
+      "custName": "TPN GROUP (THAILAND) LIMITED",
+      "customerType": "DEALER",
+      "rows": 104,
+      "qty": 120.0,
+      "sales": 4298860.0,
+      "cost": -2590776.15,
+      "profit": 1702883.85
+    },
+    {
+      "custNo": "AR00000313",
+      "custName": "FUKUSHIMA GALILEI (THAILAND) CO.,LTD.",
+      "customerType": "DIRECT-SERVICE",
+      "rows": 107,
+      "qty": 69.0,
+      "sales": 3865385.0,
+      "cost": -1870295.42,
+      "profit": 1689789.58
+    },
+    {
+      "custNo": "AR00000482",
+      "custName": "THERMEDEZ CO.,LTD.",
+      "customerType": "DEALER",
+      "rows": 127,
+      "qty": 149.0,
+      "sales": 2692991.0,
+      "cost": -1524518.06,
+      "profit": 1153672.94
+    },
+    {
+      "custNo": "AR00000556",
+      "custName": "MAESTRO CONTROLS LTD.",
+      "customerType": "DIRECT-SERVICE",
+      "rows": 41,
+      "qty": 35.0,
+      "sales": 2293777.0,
+      "cost": -1256109.85,
+      "profit": 1037067.15
+    },
+    {
+      "custNo": "AR00000010",
+      "custName": "THANAKORN HOLDING CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 59,
+      "qty": 66.0,
+      "sales": 2227936.5,
+      "cost": -1453499.04,
+      "profit": 774137.46
+    },
+    {
+      "custNo": "AR00000366",
+      "custName": "KIT AND COOK CO.,LTD.",
+      "customerType": "DEALER",
+      "rows": 64,
+      "qty": 131.0,
+      "sales": 2215140.5,
+      "cost": -1302141.95,
+      "profit": 911498.55
+    },
+    {
+      "custNo": "AR00000722",
+      "custName": "COOLING SOLUTION CO.,LTD.",
+      "customerType": "DEALER",
+      "rows": 9,
+      "qty": 40.0,
+      "sales": 2061000.0,
+      "cost": -1075988.9,
+      "profit": 979011.1
+    },
+    {
+      "custNo": "AR00000323",
+      "custName": "J.T.V. METAL INDUSTRY (THAILAND) CO.,LTD.",
+      "customerType": "DEALER",
+      "rows": 54,
+      "qty": 56.0,
+      "sales": 2025731.0,
+      "cost": -1245089.6199999999,
+      "profit": 774141.38
+    },
+    {
+      "custNo": "AR00000714",
+      "custName": "TST ICE CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 73,
+      "qty": 152.0,
+      "sales": 1977570.0,
+      "cost": -1140841.45,
+      "profit": 836728.55
+    },
+    {
+      "custNo": "AR00000735",
+      "custName": "VJP. SERVICE & INSTALLATION COMPANY LIMITED.",
+      "customerType": "DEALER",
+      "rows": 48,
+      "qty": 45.0,
+      "sales": 1950853.0,
+      "cost": -1218732.91,
+      "profit": 732120.09
+    },
+    {
+      "custNo": "AR00000743",
+      "custName": "DINING 9 CO., LTD.",
+      "customerType": "DIRECT-SALES",
+      "rows": 67,
+      "qty": 82.0,
+      "sales": 1930059.25,
+      "cost": -1481543.89,
+      "profit": 319715.36
+    },
+    {
+      "custNo": "AR00000134",
+      "custName": "THAI YAMAZAKI CO.,LTD.",
+      "customerType": "DIRECT-SALES",
+      "rows": 82,
+      "qty": 303.0,
+      "sales": 1642600.0,
+      "cost": -601532.72,
+      "profit": 909467.28
+    },
+    {
+      "custNo": "AR00000011",
+      "custName": "ALLIED METALS (THAILAND) CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 66,
+      "qty": 58.0,
+      "sales": 1574226.25,
+      "cost": -815829.53,
+      "profit": 739196.72
+    },
+    {
+      "custNo": "AR00000616",
+      "custName": "J.K.D. CONSULTANT CO.,LTD.",
+      "customerType": "DEALER",
+      "rows": 28,
+      "qty": 34.0,
+      "sales": 1521892.0,
+      "cost": -933257.27,
+      "profit": 588634.73
+    },
+    {
+      "custNo": "AR00000062",
+      "custName": "BE KITCHEN CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 28,
+      "qty": 32.0,
+      "sales": 1153700.0,
+      "cost": -630498.22,
+      "profit": 522901.78
+    },
+    {
+      "custNo": "AR00000401",
+      "custName": "FB STAINLESS 2012 CO.,LTD",
+      "customerType": "DEALER",
+      "rows": 22,
+      "qty": 25.0,
+      "sales": 1128050.0,
+      "cost": -632405.91,
+      "profit": 495644.08999999997
+    },
+    {
+      "custNo": "AR00000025",
+      "custName": "KRUAKROBKRAN CO., LTD.",
+      "customerType": "DEALER",
+      "rows": 42,
+      "qty": 55.0,
+      "sales": 1064007.0,
+      "cost": -604335.68,
+      "profit": 459071.32
+    }
+  ],
+  "topProducts": [
+    {
+      "category": "BEER_DIS",
+      "code": "DBF-40WAC",
+      "name": "B089-D004 : BEER DISPENSER",
+      "rows": 22,
+      "qty": 1201.0,
+      "sales": 30145000.0,
+      "cost": -21237471.32688,
+      "profit": 8907528.67312
+    },
+    {
+      "category": "ICE _MC",
+      "code": "KM-590DJ",
+      "name": "F137-C002: ICE MACHINE",
+      "rows": 48,
+      "qty": 137.0,
+      "sales": 18698000.0,
+      "cost": -11771278.5,
+      "profit": 6926721.5
+    },
+    {
+      "category": "ICE _MC",
+      "code": "IM-220AA",
+      "name": "M028-C371: ICE MACHINE",
+      "rows": 112,
+      "qty": 182.0,
+      "sales": 14344127.5,
+      "cost": -7933422.92,
+      "profit": 6410704.58
+    },
+    {
+      "category": "ICE _MC",
+      "code": "IM-65A",
+      "name": "M033-C372: ICE MACHINE",
+      "rows": 78,
+      "qty": 168.0,
+      "sales": 7694184.5,
+      "cost": -4461634.43,
+      "profit": 3232550.07
+    },
+    {
+      "category": "ICE _MC",
+      "code": "IM-130A",
+      "name": "M032-C372: ICE MACHINE",
+      "rows": 68,
+      "qty": 101.0,
+      "sales": 7278067.5,
+      "cost": -3971492.2,
+      "profit": 3306575.3
+    },
+    {
+      "category": "ICE _MC",
+      "code": "KMD-270AB",
+      "name": "F134-C173: ICE MACHINE",
+      "rows": 47,
+      "qty": 108.0,
+      "sales": 7233246.0,
+      "cost": -4689700.76789,
+      "profit": 2543545.23211
+    },
+    {
+      "category": "ICE _MC",
+      "code": "KM-470AJ",
+      "name": "F136-C002: ICE MACHINE",
+      "rows": 28,
+      "qty": 56.0,
+      "sales": 6403183.75,
+      "cost": -4286898.16,
+      "profit": 2116285.59
+    },
+    {
+      "category": "ICE_RELATE",
+      "code": "B-301SA",
+      "name": "G006-C105 : STORAGE BIN",
+      "rows": 163,
+      "qty": 342.0,
+      "sales": 6090872.0,
+      "cost": -3550706.22793,
+      "profit": 2540165.77207
+    },
+    {
+      "category": "ICE_RELATE",
+      "code": "B-801SA",
+      "name": "G008-C105: STORAGE BIN",
+      "rows": 75,
+      "qty": 205.0,
+      "sales": 6017316.0,
+      "cost": -3516191.96,
+      "profit": 2501124.04
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "RT-158MC-S",
+      "name": "T436-V300:REFRIGERATOR UNDERCOUNTER",
+      "rows": 87,
+      "qty": 197.0,
+      "sales": 5522239.0,
+      "cost": -3637397.3,
+      "profit": 1884841.7
+    },
+    {
+      "category": "ICE _MC",
+      "code": "FM-600AKE-SB",
+      "name": "F083-C101: ICE MACHINE",
+      "rows": 10,
+      "qty": 30.0,
+      "sales": 4999126.0,
+      "cost": -3420148.9025,
+      "profit": 1578977.0975
+    },
+    {
+      "category": "ICE _MC",
+      "code": "IM-220AA-TWIN",
+      "name": "M028-C375: ICE MACHINE",
+      "rows": 26,
+      "qty": 69.0,
+      "sales": 4242288.0,
+      "cost": -2380895.78,
+      "profit": 1861392.22
+    },
+    {
+      "category": "ICE _MC",
+      "code": "IM-100A",
+      "name": "M031-C372: ICE MACHINE",
+      "rows": 39,
+      "qty": 64.0,
+      "sales": 4027736.0,
+      "cost": -2343159.18,
+      "profit": 1684576.82
+    },
+    {
+      "category": "ICE _MC",
+      "code": "FM-1000AKE-SB",
+      "name": "F055-C101: ICE MACHINE",
+      "rows": 10,
+      "qty": 17.0,
+      "sales": 3917700.0,
+      "cost": -2772128.77,
+      "profit": 1145571.23
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HF-148MC-S",
+      "name": "S180-V300: FREEZER UPRIGHT",
+      "rows": 45,
+      "qty": 81.0,
+      "sales": 3550698.0,
+      "cost": -2526256.56,
+      "profit": 1024441.44
+    },
+    {
+      "category": "ICE _MC",
+      "code": "FM-480AKE-SB",
+      "name": "F082-C101: ICE MACHINE",
+      "rows": 13,
+      "qty": 24.0,
+      "sales": 3424584.0,
+      "cost": -2150064.28,
+      "profit": 1274519.72
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "RT-188MC-S",
+      "name": "T437-V300: REFRIGERATOR UNDERCOUNTER",
+      "rows": 63,
+      "qty": 97.0,
+      "sales": 3248314.0,
+      "cost": -2045888.63,
+      "profit": 1202425.3699999999
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HR-128MC-S",
+      "name": "S175-V300: REFRIGERATOR UPRIGHT",
+      "rows": 48,
+      "qty": 77.0,
+      "sales": 2962348.0,
+      "cost": -1991797.3800000001,
+      "profit": 970550.62
+    },
+    {
+      "category": "ICE _MC",
+      "code": "SRM-125A",
+      "name": "M082: ICE MACHINE",
+      "rows": 32,
+      "qty": 87.0,
+      "sales": 2777632.0,
+      "cost": -1972421.1199999999,
+      "profit": 805210.88
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HF-148MA-S",
+      "name": "R596-V376: FREEZER UPRIGHT",
+      "rows": 37,
+      "qty": 57.0,
+      "sales": 2718727.0,
+      "cost": -1914037.37,
+      "profit": 804689.63
+    },
+    {
+      "category": "LIQUID_DIS",
+      "code": "DL-1HTF-220V",
+      "name": "W031-D011: LIQUID DISPENSER",
+      "rows": 6,
+      "qty": 44.0,
+      "sales": 2712820.0,
+      "cost": -1547834.91,
+      "profit": 1164985.09
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HR-148MA-S",
+      "name": "R592-V376: REFRIGERATOR UPRIGHT",
+      "rows": 49,
+      "qty": 66.0,
+      "sales": 2712225.1,
+      "cost": -2017527.99,
+      "profit": 694697.11
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "FT-158MC-S",
+      "name": "T444-V300 : FREEZER UNDERCOUNTER",
+      "rows": 37,
+      "qty": 89.0,
+      "sales": 2697341.0,
+      "cost": -1804996.0,
+      "profit": 892345.0
+    },
+    {
+      "category": "DISHWASHER",
+      "code": "HW-600B3 PDRT",
+      "name": "071T.1111AH.BB : HOOD TYPE DISHWASHER",
+      "rows": 17,
+      "qty": 26.0,
+      "sales": 2633191.54,
+      "cost": -1442811.04,
+      "profit": 1190380.5
+    },
+    {
+      "category": "SERVICE",
+      "code": "SERVICE",
+      "name": "SERVICE",
+      "rows": 798,
+      "qty": 0.0,
+      "sales": 2618139.3,
+      "cost": 0.0,
+      "profit": 0.0
+    },
+    {
+      "category": "ICE _MC",
+      "code": "IM-45CA",
+      "name": "M034-C372: ICE MACHINE",
+      "rows": 48,
+      "qty": 63.0,
+      "sales": 2586458.22,
+      "cost": -1459661.77,
+      "profit": 1126796.45
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HF-78MC-S",
+      "name": "S178-V300 : FREEZER UPRIGHT",
+      "rows": 54,
+      "qty": 76.0,
+      "sales": 2430088.5,
+      "cost": -1568723.06,
+      "profit": 861365.4400000001
+    },
+    {
+      "category": "ICE _MC",
+      "code": "KM-130C",
+      "name": "F178-C171: ICE MACHINE",
+      "rows": 25,
+      "qty": 39.0,
+      "sales": 2336220.0,
+      "cost": -1491565.64,
+      "profit": 844654.36
+    },
+    {
+      "category": "ICE _MC",
+      "code": "KMD-201AB",
+      "name": "F132-C176: ICE MACHINE",
+      "rows": 19,
+      "qty": 39.0,
+      "sales": 2328100.0,
+      "cost": -1412714.67,
+      "profit": 915385.33
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "RT-126MC-S",
+      "name": "T431-V300: REFRIGERATOR UNDERCOUNTER",
+      "rows": 56,
+      "qty": 79.0,
+      "sales": 2246590.0,
+      "cost": -1228203.66,
+      "profit": 1018386.34
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HR-78MA-S",
+      "name": "R590-V376: REFRIGERATOR UPRIGHT",
+      "rows": 51,
+      "qty": 72.0,
+      "sales": 2241284.4,
+      "cost": -1443348.22,
+      "profit": 797936.18
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HF-128MA-S",
+      "name": "R595-V376: FREEZER UPRIGHT",
+      "rows": 32,
+      "qty": 46.0,
+      "sales": 2219088.8,
+      "cost": -1469217.93,
+      "profit": 749870.87
+    },
+    {
+      "category": "SUSHI_CASE",
+      "code": "FNC-120CL-R-100V",
+      "name": "S198-C170: SUSHI CASE",
+      "rows": 7,
+      "qty": 29.0,
+      "sales": 2193558.0,
+      "cost": -1102284.27,
+      "profit": 1091273.73
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "RT-158MA-S",
+      "name": "T269-V376: REFRIGERATOR UNDERCOUNTER",
+      "rows": 36,
+      "qty": 73.0,
+      "sales": 2156283.0,
+      "cost": -1427044.87,
+      "profit": 729238.13
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HR-148MC-S",
+      "name": "S176-V300 : REFRIGERATOR UPRIGHT",
+      "rows": 37,
+      "qty": 52.0,
+      "sales": 2092535.0,
+      "cost": -1490807.59,
+      "profit": 601727.41
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "RT-128MC-S",
+      "name": "T435-V300 : REFRIGERATOR UNDERCOUNTER",
+      "rows": 39,
+      "qty": 84.0,
+      "sales": 2077118.0,
+      "cost": -1397756.4,
+      "profit": 679361.6
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "RT-188MA-S",
+      "name": "T270-V376: REFRIGERATOR UNDERCOUNTER",
+      "rows": 41,
+      "qty": 59.0,
+      "sales": 2074253.0,
+      "cost": -1260944.82,
+      "profit": 813308.18
+    },
+    {
+      "category": "BEER_DIS",
+      "code": "DBF-AS65WE-T-220V",
+      "name": "B078-D012: BEER DISPENSER",
+      "rows": 3,
+      "qty": 21.0,
+      "sales": 2034000.0,
+      "cost": -1088268.72,
+      "profit": 945731.28
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HR-78MC-S",
+      "name": "S174-V300: REFRIGERATOR UPRIGHT",
+      "rows": 47,
+      "qty": 70.0,
+      "sales": 2025591.0,
+      "cost": -1325779.04,
+      "profit": 699811.96
+    },
+    {
+      "category": "REFRIGERAT",
+      "code": "HF-78MA-S",
+      "name": "R594-V376: FREEZER UPRIGHT",
+      "rows": 35,
+      "qty": 59.0,
+      "sales": 1908389.8,
+      "cost": -1282904.46,
+      "profit": 625485.34
+    }
+  ],
+  "topPartsForIms": [
+    {
+      "code": "KL13871",
+      "name": "duotight - 9.5mm (3/8\") x 1/2\" Female Tread",
+      "rows": 8,
+      "qty": 2126.0,
+      "sales": 0.0
+    },
+    {
+      "code": "KL18432",
+      "name": "duotight - 9.5mm (3/8\") x 9.5mm (3/8\") Male Elbow",
+      "rows": 8,
+      "qty": 2126.0,
+      "sales": 0.0
+    },
+    {
+      "code": "428957-01",
+      "name": "CLIP-SHELF",
+      "rows": 11,
+      "qty": 242.0,
+      "sales": 15700.0
+    },
+    {
+      "code": "P04879-01",
+      "name": "LEG 90 MM",
+      "rows": 24,
+      "qty": 240.0,
+      "sales": 89680.0
+    },
+    {
+      "code": "FWPL20F0",
+      "name": "PLAIN WASHER",
+      "rows": 13,
+      "qty": 220.0,
+      "sales": 11600.0
+    },
+    {
+      "code": "350546-01",
+      "name": "CAP - 2 NOZZLE",
+      "rows": 1,
+      "qty": 200.0,
+      "sales": 18000.0
+    },
+    {
+      "code": "4HC-H",
+      "name": "EVERPURE WATER FILTER SYST M : 4HC-H",
+      "rows": 72,
+      "qty": 167.0,
+      "sales": 1157975.05
+    },
+    {
+      "code": "C07571-01",
+      "name": "CASTER",
+      "rows": 8,
+      "qty": 100.0,
+      "sales": 83810.0
+    },
+    {
+      "code": "C06102-01",
+      "name": "EXPANSION VALVE  (Sub part :  P04490-01)",
+      "rows": 11,
+      "qty": 91.0,
+      "sales": 409500.0
+    },
+    {
+      "code": "PI221212S",
+      "name": "PI221212S John Guest stem elbow 3/8\"-3/8\"",
+      "rows": 1,
+      "qty": 80.0,
+      "sales": 0.0
+    },
+    {
+      "code": "PI451214FS",
+      "name": "John Guest female adaptor 3/8\"-1/2\" bsp, flat end",
+      "rows": 1,
+      "qty": 80.0,
+      "sales": 0.0
+    },
+    {
+      "code": "434168G01",
+      "name": "THUMBSCREW",
+      "rows": 8,
+      "qty": 76.0,
+      "sales": 11420.0
+    },
+    {
+      "code": "P00816-01",
+      "name": "FLOAT SWITCH",
+      "rows": 13,
+      "qty": 70.0,
+      "sales": 150450.0
+    },
+    {
+      "code": "260225G01",
+      "name": "DOOR GASKET",
+      "rows": 8,
+      "qty": 70.0,
+      "sales": 70900.0
+    },
+    {
+      "code": "P00805-01",
+      "name": "WATER VALVE 1234014(V193)",
+      "rows": 9,
+      "qty": 65.0,
+      "sales": 43750.0
+    },
+    {
+      "code": "2R5297G01",
+      "name": "DOOR GASKET",
+      "rows": 8,
+      "qty": 55.0,
+      "sales": 81900.0
+    },
+    {
+      "code": "2R5297G03",
+      "name": "F. DOOR GASKET",
+      "rows": 9,
+      "qty": 54.0,
+      "sales": 72200.0
+    },
+    {
+      "code": "P01031-01",
+      "name": "WATER VALVE",
+      "rows": 9,
+      "qty": 50.0,
+      "sales": 30000.0
+    },
+    {
+      "code": "4A3978-01",
+      "name": "VALVE BODY-HOT GAS",
+      "rows": 10,
+      "qty": 49.0,
+      "sales": 111510.0
+    },
+    {
+      "code": "2R5297G04",
+      "name": "DOOR GASKET",
+      "rows": 8,
+      "qty": 49.0,
+      "sales": 46975.0
+    },
+    {
+      "code": "P00806-01",
+      "name": "WATER VALVE 1264013(V193)",
+      "rows": 7,
+      "qty": 47.0,
+      "sales": 23750.0
+    },
+    {
+      "code": "1514301",
+      "name": "DOOR GASKET 705 x 616",
+      "rows": 7,
+      "qty": 47.0,
+      "sales": 82250.0
+    },
+    {
+      "code": "3H9533G01",
+      "name": "WATER SUPPLY PIPE",
+      "rows": 20,
+      "qty": 43.0,
+      "sales": 96579.59
+    },
+    {
+      "code": "376560G01-SP",
+      "name": "FRONT PANEL ASSY",
+      "rows": 17,
+      "qty": 42.0,
+      "sales": 192900.0
+    },
+    {
+      "code": "G-8D",
+      "name": "TOP KIT",
+      "rows": 17,
+      "qty": 42.0,
+      "sales": 92400.0
+    },
+    {
+      "code": "1523996",
+      "name": "EVAP FANGUARD PCABS GREY CV",
+      "rows": 4,
+      "qty": 40.0,
+      "sales": 14000.0
+    },
+    {
+      "code": "428833-01",
+      "name": "THUMBSCREW",
+      "rows": 1,
+      "qty": 40.0,
+      "sales": 2000.0
+    },
+    {
+      "code": "P04089-02",
+      "name": "CONTROLLER BOARD",
+      "rows": 18,
+      "qty": 40.0,
+      "sales": 125710.0
+    },
+    {
+      "code": "452993-01",
+      "name": "W.VALVE AC24V 3.3L V18 HORIZON W/BRKT",
+      "rows": 11,
+      "qty": 37.0,
+      "sales": 35090.0
+    },
+    {
+      "code": "P02715-02",
+      "name": "PUMP MOTOR",
+      "rows": 22,
+      "qty": 37.0,
+      "sales": 430250.0
+    }
+  ],
+  "directServiceAccounts": [
+    {
+      "custNo": "AR00000645",
+      "custName": "THAINICHI INTERTRADE CO.,LTD.",
+      "rows": 57,
+      "qty": 5901.0,
+      "sales": 31169148.92
+    },
+    {
+      "custNo": "AR00000313",
+      "custName": "FUKUSHIMA GALILEI (THAILAND) CO.,LTD.",
+      "rows": 107,
+      "qty": 69.0,
+      "sales": 3865385.0
+    },
+    {
+      "custNo": "AR00000556",
+      "custName": "MAESTRO CONTROLS LTD.",
+      "rows": 41,
+      "qty": 35.0,
+      "sales": 2293777.0
+    },
+    {
+      "custNo": "AR00000055",
+      "custName": "S.T.KITCHEN",
+      "rows": 32,
+      "qty": 25.0,
+      "sales": 754594.0
+    },
+    {
+      "custNo": "AR00000171",
+      "custName": "THE IVORY TECH CO.,LTD.(HEAD OFFICE)",
+      "rows": 9,
+      "qty": 9.0,
+      "sales": 271350.0
+    },
+    {
+      "custNo": "AR00000198",
+      "custName": "EMERALD BAY RESORT CO.,LTD.",
+      "rows": 21,
+      "qty": 37.0,
+      "sales": 248950.0
+    },
+    {
+      "custNo": "AR00000047",
+      "custName": "JAPAN AIRLINES CO., LTD.",
+      "rows": 13,
+      "qty": 14.0,
+      "sales": 98950.0
+    },
+    {
+      "custNo": "AR00000150",
+      "custName": "MARK 3 CO.,LTD.",
+      "rows": 7,
+      "qty": 3.0,
+      "sales": 98010.0
+    },
+    {
+      "custNo": "AR00000452",
+      "custName": "PHUKET SWIMMING POOL EQUIPMENT CO.,LTD.",
+      "rows": 1,
+      "qty": 16.0,
+      "sales": 62400.0
+    },
+    {
+      "custNo": "AR00000484",
+      "custName": "KENSINGTON BEVERAGE CO.,LTD. (BRANCH 00001)",
+      "rows": 7,
+      "qty": 4.0,
+      "sales": 58950.0
+    },
+    {
+      "custNo": "AR00000605",
+      "custName": "RHVAC SYSTEM ENGINEERING CO.,LTD.",
+      "rows": 21,
+      "qty": 8.0,
+      "sales": 57900.0
+    },
+    {
+      "custNo": "AR00000251",
+      "custName": "BAIKOHKEN (THAILAND) CO.,LTD.",
+      "rows": 10,
+      "qty": 8.0,
+      "sales": 55750.0
+    },
+    {
+      "custNo": "AR00000711",
+      "custName": "MISS PALIN SUKKIJ",
+      "rows": 9,
+      "qty": 5.0,
+      "sales": 46550.0
+    },
+    {
+      "custNo": "AR00000716",
+      "custName": "M OOTOYA (THAILAND) CO.,LTD.",
+      "rows": 13,
+      "qty": 7.0,
+      "sales": 43750.0
+    },
+    {
+      "custNo": "AR00000568",
+      "custName": "TECHNOLOGY TEST SYSTEM CO.,LTD. (HEAD OFFICE)",
+      "rows": 7,
+      "qty": 3.0,
+      "sales": 39350.0
+    },
+    {
+      "custNo": "AR00000712",
+      "custName": "KURASU CO., LTD.",
+      "rows": 15,
+      "qty": 11.0,
+      "sales": 37800.0
+    },
+    {
+      "custNo": "AR00000367",
+      "custName": "MIYASHITA SHOTEN CO., LTD.",
+      "rows": 11,
+      "qty": 5.0,
+      "sales": 36950.0
+    },
+    {
+      "custNo": "AR00000376",
+      "custName": "EMBASSY OF THE FEDERAL REPUBLIC OF GERMANY",
+      "rows": 12,
+      "qty": 8.0,
+      "sales": 30680.0
+    },
+    {
+      "custNo": "AR00000713",
+      "custName": "MISS NOPPAWAN UTTAYAMAKUL",
+      "rows": 18,
+      "qty": 3.0,
+      "sales": 29100.0
+    },
+    {
+      "custNo": "AR00000707",
+      "custName": "TCC HOTEL ASSET MANAGEMENT CO.,LTD.",
+      "rows": 8,
+      "qty": 6.0,
+      "sales": 25300.0
+    },
+    {
+      "custNo": "AR00000048",
+      "custName": "A.D.D SERVICE CO., LTD.",
+      "rows": 17,
+      "qty": 9.0,
+      "sales": 25200.0
+    },
+    {
+      "custNo": "AR00000506",
+      "custName": "KITCHENAGER CO.,LTD.",
+      "rows": 9,
+      "qty": 4.0,
+      "sales": 24600.0
+    },
+    {
+      "custNo": "AR00000685",
+      "custName": "PONGTIPA CO.,LTD.",
+      "rows": 9,
+      "qty": 0.0,
+      "sales": 24500.0
+    },
+    {
+      "custNo": "AR00000232",
+      "custName": "GINZADO (THAILAND) CO., LTD.",
+      "rows": 3,
+      "qty": 2.0,
+      "sales": 24000.0
+    },
+    {
+      "custNo": "AR00000715",
+      "custName": "SCX CORPORATION CO., LTD.",
+      "rows": 9,
+      "qty": 4.0,
+      "sales": 23000.0
+    }
+  ]
+}

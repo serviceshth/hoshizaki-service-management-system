@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hoshizaki-service-pwa-v1210-360-spec-hub';
+const CACHE_NAME = 'hoshizaki-service-pwa-v1211-mkt-cross-dept-hub';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,8 @@ const CORE_ASSETS = [
   './hzk_v1196_smart_bi_voice_studio.js',
   './hzk_v1198_unified_sn360_ui_customizer.js',
   './hzk_v1199_360_interactive_spec_viewer.js',
+  './hzk_v1200_marketing_summary_hub.js',
+  './marketing_fy2026_summary.json',
   './sales_crm_master_db_y2026.json',
   './live_stock_snapshot_y2026.json',
   './parts_catalog.json',
