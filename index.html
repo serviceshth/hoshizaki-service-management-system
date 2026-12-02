@@ -2712,7 +2712,7 @@ SERVICE REPORT / ใบแจ้งบริการ
 <tr class="parts-row">
 <td class="p-2 text-center font-medium text-gray-500 row-num">1</td>
 <td class="p-2">
-<input type="text" list="hoshizakiPartsList" oninput="autoFillPartPrice(this)" placeholder="พิมพ์หรือเลือกชื่ออะไหล่" class="parts-desc w-full border-b border-gray-200 focus:border-hoshizaki-blue focus:outline-none bg-transparent py-1">
+<input type="text" list="hoshizakiPartsList" oninput="autoFillPartPrice(this)" placeholder="พิมพ์ชื่ออะไหล่ หรือตัวย่อ 3 ตัว+รุ่น เช่น wat, IM-130NE" class="parts-desc w-full border-b border-gray-200 focus:border-hoshizaki-blue focus:outline-none bg-transparent py-1">
 </td>
 <td class="p-2">
 <input type="number" inputmode="numeric" value="1" min="1" oninput="calculateTotals()" class="parts-qty w-full text-center border border-gray-200 rounded p-1.5 focus:outline-none">
@@ -5619,7 +5619,7 @@ THB <span id="recBahtText" class="font-normal text-[10px] ml-2">(ศูนย์
             tr.innerHTML = `
                 <td class="p-2 text-center font-medium text-gray-500 row-num">${newRowNum}</td>
                 <td class="p-2">
-                    <input type="text" list="hoshizakiPartsList" oninput="autoFillPartPrice(this)" value="${(data.desc || '').replace(/"/g, '&quot;')}" placeholder="พิมพ์หรือเลือกชื่ออะไหล่" class="parts-desc w-full border-b border-gray-200 focus:border-hoshizaki-blue focus:outline-none bg-transparent py-1">
+                    <input type="text" list="hoshizakiPartsList" oninput="autoFillPartPrice(this)" value="${(data.desc || '').replace(/"/g, '&quot;')}" placeholder="พิมพ์ชื่ออะไหล่ หรือตัวย่อ 3 ตัว+รุ่น เช่น wat, IM-130NE" class="parts-desc w-full border-b border-gray-200 focus:border-hoshizaki-blue focus:outline-none bg-transparent py-1">
                 </td>
                 <td class="p-2">
                     <input type="number" inputmode="numeric" value="${data.qty ?? 1}" min="1" oninput="calculateTotals()" class="parts-qty w-full text-center border border-gray-200 rounded p-1.5 focus:outline-none">
@@ -8201,23 +8201,80 @@ HOSHIZAKI (THAILAND) LIMITED ขอส่งรายงานใบแจ้ง
             } catch (e) { console.warn('parts_catalog.json fetch:', e); }
         }
 
+        window.showInlineSmartPartAbbrDropdown_ = function(inputEl) {
+            let pop = document.getElementById('hzkInlinePartAbbrDropdown');
+            const raw = (inputEl && inputEl.value || '').trim();
+            const parsed = typeof parseHzkSmartPartAbbrQuery === 'function' ? parseHzkSmartPartAbbrQuery(raw) : null;
+            if (!parsed || raw.length < 3 || raw.includes(' - ')) {
+                if (pop) pop.remove();
+                return;
+            }
+            const matches = typeof searchHzkSmartPartsMatches === 'function' ? searchHzkSmartPartsMatches(raw, 6) : [];
+            if (matches.length === 0) {
+                if (pop) pop.remove();
+                return;
+            }
+            if (!pop) {
+                pop = document.createElement('div');
+                pop.id = 'hzkInlinePartAbbrDropdown';
+                pop.style.cssText = 'position:fixed;z-index:99999;background:#fff;border:1px solid #0284C7;border-radius:10px;box-shadow:0 12px 28px rgba(0,43,73,0.22);max-height:230px;overflow-y:auto;font-size:12px;padding:4px;';
+                document.body.appendChild(pop);
+            }
+            const rect = inputEl.getBoundingClientRect();
+            pop.style.left = Math.max(8, rect.left) + 'px';
+            pop.style.top = (rect.bottom + 4) + 'px';
+            pop.style.width = Math.min(window.innerWidth - 16, Math.max(280, rect.width + 60)) + 'px';
+
+            window._hzkActiveInlinePartInput = inputEl;
+            pop.innerHTML = `<div style="font-size:10px;font-weight:800;color:#002B49;background:#E0F2FE;padding:4px 8px;border-radius:6px;margin-bottom:3px;">🔎 ค้นหาด่วนด้วยตัวย่อ "${parsed.abbrKey.toUpperCase()}"${parsed.displayModel ? ' · รุ่น ' + parsed.displayModel : ''}</div>` +
+                matches.map(m => {
+                    const finalVal = (parsed.modelToken && !m.label.toLowerCase().includes(parsed.modelToken))
+                        ? `${m.label} (${parsed.modelToken.toUpperCase()})`
+                        : m.label;
+                    return `<div onmousedown="event.preventDefault(); window.pickInlineSmartPartAbbr_('${finalVal.replace(/'/g, "&#39;")}')" style="padding:6px 8px;border-bottom:1px solid #F1F5F9;cursor:pointer;font-weight:600;color:#0F172A;" onmouseover="this.style.background='#F0F9FF'" onmouseout="this.style.background='#fff'">${finalVal}</div>`;
+                }).join('');
+        };
+
+        window.pickInlineSmartPartAbbr_ = function(selectedVal) {
+            const inp = window._hzkActiveInlinePartInput;
+            const pop = document.getElementById('hzkInlinePartAbbrDropdown');
+            if (pop) pop.remove();
+            if (!inp) return;
+            inp.value = selectedVal;
+            autoFillPartPrice(inp, true);
+        };
+
+        document.addEventListener('click', function(ev) {
+            const pop = document.getElementById('hzkInlinePartAbbrDropdown');
+            if (pop && ev.target !== window._hzkActiveInlinePartInput && !pop.contains(ev.target)) {
+                pop.remove();
+            }
+        });
+
         const _origAutoFillPartPrice = autoFillPartPrice;
-        autoFillPartPrice = function(inputEl) {
+        autoFillPartPrice = function(inputEl, forceOverwrite = false) {
             const raw = (inputEl.value || '').trim();
-            if (!raw) return;
+            if (!raw) {
+                const pop = document.getElementById('hzkInlinePartAbbrDropdown');
+                if (pop) pop.remove();
+                return;
+            }
+            if (!forceOverwrite && typeof window.showInlineSmartPartAbbrDropdown_ === 'function') {
+                window.showInlineSmartPartAbbrDropdown_(inputEl);
+            }
             const partNoCandidate = raw.split(' - ')[0].trim().toUpperCase();
-            const found = HOSHIZAKI_PARTS_CATALOG_2026[partNoCandidate] || Object.values(HOSHIZAKI_PARTS_CATALOG_2026).find(p => raw.toUpperCase().includes(p.partNo.toUpperCase()));
+            const found = HOSHIZAKI_PARTS_CATALOG_2026[partNoCandidate] || Object.values(HOSHIZAKI_PARTS_CATALOG_2026).find(p => p && p.partNo && raw.toUpperCase().includes(p.partNo.toUpperCase()));
             if (found) {
                 const row = inputEl.closest('tr');
                 const priceInput = row?.querySelector('.parts-price');
-                if (priceInput && (parseFloat(priceInput.value) === 0 || !priceInput.value)) {
+                if (priceInput && (forceOverwrite || parseFloat(priceInput.value) === 0 || !priceInput.value)) {
                     priceInput.value = Number(found.price || 0).toFixed(2);
                     calculateTotals();
                     showToast(`พบอะไหล่ ${found.partNo} (${Number(found.price).toLocaleString()} บาท)`);
                 }
                 return;
             }
-            _origAutoFillPartPrice(inputEl);
+            _origAutoFillPartPrice(inputEl, forceOverwrite);
         };
 
         // --- QR CODE GENERATOR FOR JOB SHEET ---
@@ -17149,15 +17206,125 @@ HOSHIZAKI (THAILAND) LIMITED ขอส่งรายงานใบแจ้ง
             if (btn) btn.classList.add('hidden');
         }
 
+        const HZK_PART_ABBR_DICT_3CHAR = {
+            wat: ['water valve', 'วาล์วน้ำ', 'water hose', 'water supply', 'inlet'],
+            pum: ['pump motor', 'มอเตอร์ปั๊ม', 'pump', 'drain pump'],
+            fan: ['fan motor', 'มอเตอร์พัดลม', 'fan blade', 'พัดลม'],
+            flo: ['float switch', 'ลูกลอย', 'float'],
+            bin: ['bin control', 'สวิตช์ตัดน้ำแข็ง', 'bin switch'],
+            the: ['thermistor', 'เซ็นเซอร์', 'sensor', 'thermostat'],
+            sen: ['thermistor', 'เซ็นเซอร์', 'sensor'],
+            boa: ['control board', 'แผงวงจร', 'board', 'pcb'],
+            pcb: ['control board', 'แผงวงจร', 'board', 'pcb'],
+            hot: ['hot gas', 'วาล์วละลาย', 'solenoid'],
+            hgv: ['hot gas', 'วาล์วละลาย'],
+            com: ['compressor', 'คอมเพรสเซอร์', 'compr'],
+            rel: ['starting relay', 'relay', 'รีเลย์', 'capacitor', 'แคปาซิเตอร์'],
+            cap: ['capacitor', 'แคปาซิเตอร์', 'relay'],
+            gas: ['door gasket', 'ยางขอบประตู', 'gasket'],
+            doo: ['door gasket', 'ยางขอบประตู', 'door'],
+            fil: ['air filter', 'แผ่นกรอง', 'filter', '4hc'],
+            air: ['air filter', 'แผ่นกรอง', 'air'],
+            dri: ['drier', 'ดรายเออร์', 'filter drier'],
+            exp: ['expansion valve', 'เอ็กซ์แพนชัน', 'valve'],
+            ref: ['refrigerant', 'น้ำยาทำความเย็น', 'r404a', 'r134a', 'r290'],
+            sol: ['solenoid', 'โซลินอยด์', 'valve'],
+            spr: ['spray', 'หัวฉีด', 'nozzle', 'guide'],
+            cut: ['cube guide', 'cutting', 'cutter', 'grid'],
+            gea: ['gear motor', 'มอเตอร์เกียร์', 'auger'],
+            aug: ['auger', 'เกลียว', 'bearing'],
+            bea: ['bearing', 'ลูกปืน', 'seal'],
+            sea: ['mechanical seal', 'ซีล', 'seal'],
+            mag: ['magnetic', 'แมกเนติก', 'contactor'],
+            tra: ['transformer', 'หม้อแปลง']
+        };
+
+        function parseHzkSmartPartAbbrQuery(rawText) {
+            const raw = String(rawText || '').trim();
+            if (!raw) return null;
+            // Match pattern: <3+ letter part abbr> [comma or space] <optional model code>
+            const m = raw.match(/^([a-zA-Z]{3,12})(?:\s*,\s*|\s+)([a-zA-Z0-9\-\.\/]{2,})$/);
+            const singleAbbr = !m ? raw.match(/^([a-zA-Z]{3})$/) : null;
+            const abbrKey = (m ? m[1] : (singleAbbr ? singleAbbr[1] : '')).toLowerCase().slice(0, 3);
+            const keywords = HZK_PART_ABBR_DICT_3CHAR[abbrKey] || null;
+            const activeJobModel = (document.getElementById('eqModel')?.value || '').trim();
+            const modelToken = m ? m[2].trim() : '';
+            if (!keywords && !m) return null;
+            return {
+                abbrKey: abbrKey,
+                rawPartToken: (m ? m[1] : raw).toLowerCase(),
+                keywords: keywords || [(m ? m[1] : raw).toLowerCase()],
+                modelToken: modelToken.toLowerCase(),
+                displayModel: (modelToken || activeJobModel).toUpperCase()
+            };
+        }
+
+        function searchHzkSmartPartsMatches(rawQuery, limitCount) {
+            const limit = limitCount || 8;
+            const raw = String(rawQuery || '').trim();
+            const q = raw.toLowerCase();
+            if (!q) return [];
+            const parsedAbbr = parseHzkSmartPartAbbrQuery(raw);
+
+            // Gather candidate pool from datalist + loaded 2,243 parts catalog
+            const poolMap = new Map();
+            document.querySelectorAll('#hoshizakiPartsList option').forEach(o => {
+                const v = (o.value || '').trim();
+                if (v) poolMap.set(v.toLowerCase(), v);
+            });
+            if (typeof HOSHIZAKI_PARTS_CATALOG_2026 === 'object' && HOSHIZAKI_PARTS_CATALOG_2026) {
+                Object.values(HOSHIZAKI_PARTS_CATALOG_2026).forEach(p => {
+                    if (!p) return;
+                    const pNo = String(p.partNo || p.p || '').trim();
+                    const pDesc = String(p.desc || p.d || p.name || '').trim();
+                    const pModels = Array.isArray(p.models) ? p.models.join(', ') : String(p.model || p.models || '').trim();
+                    if (pNo || pDesc) {
+                        const label = pNo && pDesc
+                            ? `${pNo} - ${pDesc}${pModels ? ' [' + pModels + ']' : ''}`
+                            : (pNo || pDesc);
+                        poolMap.set(label.toLowerCase(), label);
+                    }
+                });
+            }
+
+            const allCandidates = Array.from(poolMap.values());
+            const scored = [];
+
+            for (let i = 0; i < allCandidates.length; i++) {
+                const item = allCandidates[i];
+                const low = item.toLowerCase();
+                let score = 0;
+
+                if (low.includes(q)) {
+                    score += 100;
+                }
+                if (parsedAbbr) {
+                    const partMatched = parsedAbbr.keywords.some(kw => low.includes(kw));
+                    if (partMatched) {
+                        score += 60;
+                        if (parsedAbbr.modelToken) {
+                            const normLow = low.replace(/[\s\-_]/g, '');
+                            const normModel = parsedAbbr.modelToken.replace(/[\s\-_]/g, '');
+                            if (normLow.includes(normModel)) {
+                                score += 80; // Exact model match on multi-model part
+                            } else if (!/\[[a-z0-9\-,\s]+\]/i.test(item)) {
+                                score += 20; // Universal / generic series part option
+                            }
+                        }
+                    }
+                }
+                if (score > 0) {
+                    scored.push({ label: item, score: score, parsedAbbr: parsedAbbr });
+                }
+            }
+
+            scored.sort((a, b) => b.score - a.score);
+            return scored.slice(0, limit);
+        }
+
         function handleUniversalOmniSearch(rawQuery) {
             if (/^S\/?N\s+/i.test((rawQuery || '').trim())) {
                 rawQuery = rawQuery.trim().replace(/^S\/?N\s+/i, '').trim();
-            }
-            const trimmedRaw = (q || raw || '').trim();
-            if (/^S\/?N\s+/i.test(trimmedRaw)) {
-                const stripped = trimmedRaw.replace(/^S\/?N\s+/i, '').trim();
-                if (typeof q !== 'undefined') q = stripped;
-                if (typeof raw !== 'undefined') raw = stripped;
             }
             const q = String(rawQuery || '').trim().toLowerCase();
             const box = document.getElementById('universalOmniResultsBox');
@@ -17245,23 +17412,29 @@ HOSHIZAKI (THAILAND) LIMITED ขอส่งรายงานใบแจ้ง
                 `);
             }
 
-            // D. Search Spare Parts List
-            const partsOpts = Array.from(document.querySelectorAll('#hoshizakiPartsList option'))
-                .map(o => o.value)
-                .filter(v => v.toLowerCase().includes(q))
-                .slice(0, 5);
-            if (partsOpts.length > 0) {
+            // D. Search Spare Parts List (Supports 3-char part abbr + comma/space + model, e.g., "wat, IM-130NE")
+            const smartPartMatches = searchHzkSmartPartsMatches(rawQuery, 8);
+            if (smartPartMatches.length > 0) {
+                const parsedHint = smartPartMatches[0].parsedAbbr;
+                const hintTag = parsedHint
+                    ? ` (ตัวย่อ "${parsedHint.abbrKey.toUpperCase()}"${parsedHint.displayModel ? ' · รุ่น ' + parsedHint.displayModel : ''})`
+                    : '';
                 sections.push(`
                     <div>
                         <div class="text-[10px] font-extrabold text-amber-900 uppercase bg-amber-50 px-2 py-1 rounded mb-1">
-                            <i class="fa-solid fa-gears text-amber-600 mr-1"></i> รายการอะไหล่ Hoshizaki (${partsOpts.length} รายการ)
+                            <i class="fa-solid fa-gears text-amber-600 mr-1"></i> รายการอะไหล่ Hoshizaki (${smartPartMatches.length} รายการ)${hintTag}
                         </div>
-                        ${partsOpts.map(p => `
-                            <div onclick="addPartFromOmniSearch('${String(p).replace(/\'/g, "&#39;")}')" class="p-1.5 hover:bg-amber-50 rounded-lg cursor-pointer flex items-center justify-between gap-2 border-b border-gray-100">
-                                <span class="font-semibold text-gray-800 truncate">${p}</span>
+                        ${smartPartMatches.map(m => {
+                            const p = m.label;
+                            const labelWithModel = (parsedHint && parsedHint.modelToken && !p.toLowerCase().includes(parsedHint.modelToken))
+                                ? `${p} (${parsedHint.modelToken.toUpperCase()})`
+                                : p;
+                            return `
+                            <div onclick="addPartFromOmniSearch('${String(labelWithModel).replace(/\'/g, "&#39;")}')" class="p-1.5 hover:bg-amber-50 rounded-lg cursor-pointer flex items-center justify-between gap-2 border-b border-gray-100">
+                                <span class="font-semibold text-gray-800 truncate">${labelWithModel}</span>
                                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500 text-white flex-shrink-0">+ ใส่ตาราง</span>
-                            </div>
-                        `).join('')}
+                            </div>`;
+                        }).join('')}
                     </div>
                 `);
             }
