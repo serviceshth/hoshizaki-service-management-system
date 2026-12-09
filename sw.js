@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hoshizaki-enterprise-portal-v2013';
+const CACHE_NAME = 'hoshizaki-enterprise-portal-v2014';
 const CORE_ASSETS = ['./', './index.html', './admin.html', './hoshizaki_hth_logo.png?v=2011', './hzk_v2001_portal_shell.js?v=2011', './manifest.json?v=2011'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE_ASSETS).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

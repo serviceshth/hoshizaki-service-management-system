@@ -6,8 +6,8 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>HOSHIZAKI (THAILAND) — Enterprise Operations Portal V.2013</title>
-  <link rel="manifest" href="./manifest.json?v=2013" />
+  <title>HOSHIZAKI (THAILAND) — Enterprise Operations Portal V.2014</title>
+  <link rel="manifest" href="./manifest.json?v=2014" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -28,7 +28,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
           <span class="text-base sm:text-lg font-black tracking-wider text-[#0B192C]" style="font-family: Georgia, serif;">HOSHIZAKI</span>
-          <span class="px-2 py-0.5 rounded-full bg-sky-100 text-[#002B49] text-[10px] font-black">V.2013 • 100% FIT-TO-SCREEN</span>
+          <span class="px-2 py-0.5 rounded-full bg-sky-100 text-[#002B49] text-[10px] font-black">V.2014 • 100% FIT-TO-SCREEN</span>
         </div>
         <p class="text-[11px] font-bold text-slate-500 leading-snug">HOSHIZAKI (THAILAND) CO., LTD. • Zero-Error Action Cockpit & Single Source of Truth</p>
       </div>
@@ -92,13 +92,13 @@
     <!-- Dynamic Two-Tier Workspace Container -->
     <div id="v2000PortalDynamicView" class="space-y-4"></div>
 
-    <!-- Embedded Interactive Digital Job Sheet Editor (V.2013) -->
+    <!-- Embedded Interactive Digital Job Sheet Editor (V.2014) -->
     <section id="v2000EmbeddedJobFormWrapper" class="hidden bg-white rounded-2xl border-2 border-[#002B49]/20 p-4 shadow-md space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2.5">
-          <div data-hzk-logo-slot="1" class="w-10 h-10 flex-shrink-0"><img src="./hoshizaki_hth_logo.png?v=2013" alt="HOSHIZAKI THAILAND LIMITED" class="w-full h-full object-contain rounded-full" /></div>
+          <div data-hzk-logo-slot="1" class="w-10 h-10 flex-shrink-0"><img src="./hoshizaki_hth_logo.png?v=2014" alt="HOSHIZAKI THAILAND LIMITED" class="w-full h-full object-contain rounded-full" /></div>
           <div>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">DIGITAL FIELD JOB SHEET V.2013</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">DIGITAL FIELD JOB SHEET V.2014</span>
             <h3 class="text-sm font-black text-[#002B49]">ใบแจ้งซ่อมและรายงานบริการภาคสนาม (Auto S/N Lookup & Navision Billing Sync)</h3>
           </div>
         </div>
@@ -108,21 +108,21 @@
         <div>
           <label class="font-bold block mb-1">Serial Number (33,634 S/N Auto-Lookup):</label>
           <div class="flex gap-1.5">
-            <input id="v2013JobSnInput" type="text" placeholder="e.g. HZK-IM240-88412" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 font-mono font-bold">
-            <button type="button" onclick="v2013LookupSnForJob()" class="px-3 py-2 rounded-xl bg-[#002B49] text-white font-extrabold">Lookup</button>
+            <input id="v2014JobSnInput" type="text" placeholder="e.g. HZK-IM240-88412" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 font-mono font-bold">
+            <button type="button" onclick="v2014LookupSnForJob()" class="px-3 py-2 rounded-xl bg-[#002B49] text-white font-extrabold">Lookup</button>
           </div>
         </div>
         <div>
           <label class="font-bold block mb-1">Customer / Branch Name:</label>
-          <input id="v2013JobCustInput" type="text" placeholder="Auto-filled from S/N..." class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold">
+          <input id="v2014JobCustInput" type="text" placeholder="Auto-filled from S/N..." class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold">
         </div>
         <div>
           <label class="font-bold block mb-1">Equipment Model & Warranty:</label>
-          <input id="v2013JobModelInput" type="text" placeholder="e.g. IM-240ANE • Active Warranty" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+          <input id="v2014JobModelInput" type="text" placeholder="e.g. IM-240ANE • Active Warranty" class="w-full rounded-xl border border-slate-300 px-3 py-2">
         </div>
         <div>
           <label class="font-bold block mb-1">Assigned Technician (T01–T08):</label>
-          <select id="v2013JobTechInput" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold bg-slate-50">
+          <select id="v2014JobTechInput" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold bg-slate-50">
             <option>T01 - Mr. Thanakrit (Bangkok HQ)</option>
             <option selected>T02 - Mr. Noparin Homhoul (Phuket Branch)</option>
             <option>T03 - Mr. Surin S. (Field Engineer)</option>
@@ -135,11 +135,11 @@
         </div>
         <div>
           <label class="font-bold block mb-1">Error Code / Symptom (E1–E9):</label>
-          <input id="v2013JobSymptomInput" type="text" placeholder="e.g. E1 Freeze cycle slow - cleaned condenser & pump" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+          <input id="v2014JobSymptomInput" type="text" placeholder="e.g. E1 Freeze cycle slow - cleaned condenser & pump" class="w-full rounded-xl border border-slate-300 px-3 py-2">
         </div>
         <div>
           <label class="font-bold block mb-1">Customer Sign-Off & Billing Status:</label>
-          <select id="v2013JobStatusInput" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-extrabold text-emerald-800 bg-emerald-50">
+          <select id="v2014JobStatusInput" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-extrabold text-emerald-800 bg-emerald-50">
             <option value="COMPLETED_READY_SI">Completed & Signed ➔ Ready for Tax Invoice (SI)</option>
             <option value="WARRANTY_CLAIM">Completed (Factory Warranty Claim)</option>
             <option value="PM_CONTRACT">Completed (Annual PM Contract)</option>
@@ -147,21 +147,51 @@
           </select>
         </div>
       </div>
+      <!-- Van Stock Spare Part Check-Out & Customer Touch e-Signature Pad (V.2014) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-100 text-xs">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-[#002B49]"><i class="fa-solid fa-gears text-sky-600 mr-1"></i> Van Stock Spare Part Check-Out (ตัดอะไหล่รถตู้ช่าง)</span>
+            <span id="v2014VanStockRemainBadge" class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-extrabold">Auto-Deduct Active</span>
+          </div>
+          <div class="flex gap-2">
+            <select id="v2014JobPartSelect" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white">
+              <option value="NONE">-- No Spare Parts Used (PM / Inspection Only) --</option>
+              <option value="4A3256-01|Water Pump Motor 220V|4850">4A3256-01 • Water Pump Motor 220V (4,850 THB)</option>
+              <option value="3A1492-02|Hot Gas Solenoid Valve|3200">3A1492-02 • Hot Gas Solenoid Valve (3,200 THB)</option>
+              <option value="4A0819-01|Float Switch & Bin Control Sensor|1950">4A0819-01 • Float Switch & Bin Control Sensor (1,950 THB)</option>
+              <option value="4A2105-01|Cube Guide & Water Spray Tube|1450">4A2105-01 • Cube Guide & Water Spray Tube (1,450 THB)</option>
+            </select>
+            <input id="v2014JobPartQty" type="number" min="1" max="20" value="1" class="w-16 rounded-lg border border-slate-300 px-2 py-1.5 font-black text-center bg-white" />
+          </div>
+          <input id="v2014JobCustomerSignerName" type="text" placeholder="Customer Signatory Name & Position (ชื่อผู้เซ็นรับงาน)..." class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white" />
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-[#002B49]"><i class="fa-solid fa-signature text-emerald-600 mr-1"></i> Customer e-Signature Pad (เซ็นชื่อรับงานบนหน้าจอ)</span>
+            <button type="button" onclick="v2014ClearCustomerSignature()" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-[10px] font-bold hover:bg-slate-100">Clear Pad</button>
+          </div>
+          <canvas id="v2014CustomerSigCanvas" width="420" height="84" class="w-full h-[84px] bg-white border border-dashed border-slate-400 rounded-lg cursor-crosshair touch-none"></canvas>
+        </div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
-        <span id="v2013JobSaveFeedback" class="font-bold text-emerald-700"></span>
-        <div class="flex gap-2">
+        <span id="v2014JobSaveFeedback" class="font-bold text-emerald-700"></span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="v2014OpenServiceQuotationModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold"><i class="fa-solid fa-file-invoice-dollar mr-1"></i> Service / Parts Quotation PDF</button>
           <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold"><i class="fa-solid fa-print mr-1"></i> Print / PDF Job Sheet</button>
-          <button type="button" onclick="v2013SubmitDigitalJobSheet()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black shadow-sm"><i class="fa-solid fa-circle-check mr-1"></i> Save Job Sheet & Sync Billing</button>
+          <button type="button" onclick="v2014SubmitDigitalJobSheet()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black shadow-sm"><i class="fa-solid fa-circle-check mr-1"></i> Save Job Sheet, Deduct Van Stock & Sync Billing</button>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="bg-white border-t border-slate-200 px-4 py-2.5 text-center text-[11px] text-slate-500">
-    HOSHIZAKI (THAILAND) CO., LTD. • Enterprise Operations Portal V.2013 • 24 Registered Accounts • 7-Language Executive I18N (EN/JP/TH/CN/VN/MY/ID)
+    HOSHIZAKI (THAILAND) CO., LTD. • Enterprise Operations Portal V.2014 • 24 Registered Accounts • 7-Language Executive I18N (EN/JP/TH/CN/VN/MY/ID)
   </footer>
 
-  <!-- Unregister stale Service Workers from V.2005/V.2006 automatically so V.2013 renders immediately -->
+  <!-- Unregister stale Service Workers from V.2005/V.2006 automatically so V.2014 renders immediately -->
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -173,11 +203,11 @@
       });
       if (window.caches) {
         caches.keys().then(function (keys) {
-          keys.forEach(function (k) { if (!k.includes('v2013')) caches.delete(k); });
+          keys.forEach(function (k) { if (!k.includes('v2014')) caches.delete(k); });
         });
       }
     }
   </script>
-  <script src="./hzk_v2001_portal_shell.js?v=2013"></script>
+  <script src="./hzk_v2001_portal_shell.js?v=2014"></script>
 </body>
 </html>
