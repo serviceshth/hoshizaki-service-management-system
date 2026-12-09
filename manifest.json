@@ -1,11 +1,26 @@
 {
-  "name": "HOSHIZAKI (THAILAND) Enterprise Portal V.2014",
-  "short_name": "Hoshizaki V2009",
-  "start_url": "./index.html?v=2011",
+  "name": "HOSHIZAKI (THAILAND) — Enterprise 8-Dept Omni-Suite v1187",
+  "short_name": "Hoshizaki Service",
+  "description": "ระบบบริหารจัดการองค์กรครบวงจร 8 แผนก 3 ภาษา (TH/EN/JP): งานบริการ, คลังสินค้า IMS, คลังเช่า 3PL & ขนส่ง (Driver/Lalamove/Grab/LINE MAN + QR e-POD), สินค้าค้าง >6 เดือน & เกรด A/B/C/L, บัญชี NAV Audit-Ready, AI Social Ad Generator (TikTok/FB/YT), ดูดไฟล์ Excel จากอีเมล, Jobcan Workflow & HQ Bridge และนัดประชุม Teams ด้วยคำสั่งเสียง",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#002B49",
   "theme_color": "#002B49",
   "icons": [
-    { "src": "./hoshizaki_hth_logo.png?v=2011", "sizes": "256x256", "type": "image/png" }
-  ]
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23002B49'/%3E%3Ccircle cx='96' cy='96' r='68' fill='%2300A3E0'/%3E%3Ctext x='96' y='118' font-family='sans-serif' font-weight='bold' font-size='72' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23002B49'/%3E%3Ccircle cx='256' cy='256' r='180' fill='%2300A3E0'/%3E%3Ctext x='256' y='315' font-family='sans-serif' font-weight='bold' font-size='190' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "version": "v1187-OMNI-HEAL-AND-GROWTH-SUITE"
 }

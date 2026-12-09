@@ -1,5 +1,55 @@
-const CACHE_NAME = 'hoshizaki-enterprise-portal-v2014';
-const CORE_ASSETS = ['./', './index.html', './admin.html', './hoshizaki_hth_logo.png?v=2011', './hzk_v2001_portal_shell.js?v=2011', './manifest.json?v=2011'];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE_ASSETS).catch(() => {}))); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('fetch', e => { if (e.request.method !== 'GET') return; e.respondWith(fetch(e.request).then(r => { const cl = r.clone(); caches.open(CACHE_NAME).then(c => c.put(e.request, cl)).catch(() => {}); return r; }).catch(() => caches.match(e.request))); });
+const CACHE_NAME = 'hoshizaki-service-pwa-v1211-mkt-cross-dept-hub';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './hzk_enterprise_modules.js',
+  './hzk_sales_crm_quotation_addon.js',
+  './hzk_v1195_sales_mkt_omni_suite.js',
+  './hzk_v1196_smart_bi_voice_studio.js',
+  './hzk_v1198_unified_sn360_ui_customizer.js',
+  './hzk_v1199_360_interactive_spec_viewer.js',
+  './hzk_v1200_marketing_summary_hub.js',
+  './marketing_fy2026_summary.json',
+  './sales_crm_master_db_y2026.json',
+  './live_stock_snapshot_y2026.json',
+  './parts_catalog.json',
+  './serial_db.json',
+  './quotation_archive.json'
+];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = event.request.url || '';
+  const cleanPath = url.split('?')[0];
+  if (cleanPath.endsWith('.js') || cleanPath.endsWith('.json') || cleanPath.endsWith('.html') || event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});
